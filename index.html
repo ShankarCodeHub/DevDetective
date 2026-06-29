@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DevDetective</title>
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="./Images/apple-touch-icon.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./Images/favicon-32x32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="./Images/favicon-16x16.png"
+    />
+    <link rel="manifest" href="./Images/site.webmanifest" />
+    <link rel="manifest" href="./manifest.json" />
+
+    <!-- PWA Theme -->
+    <meta name="theme-color" content="#0079ff">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="DevDetective">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Chart.js for Language Breakdown -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- CSS  -->
+    <link rel="stylesheet" href="./style.css" />
+
+    <!-- JS -->
+    <script src="./script.js" defer></script>
+  </head>
+  <body>
+    <div class="wrapper">
+      <div class="container">
+        <!-- Header  -->
+        <header class="header">
+          <h1 class="title">DevDetective</h1>
+          <div class="headerControls">
+            <div class="favBtn" id="favBtn" title="View Favorites">⭐</div>
+            <div class="btn" id="modeBtn">
+              <p id="modeText">dark</p>
+              <div class="iconContainer">
+                <img
+                  src="./Images/moon-icon.svg"
+                  alt=""
+                  id="modeIcon"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <main>
+          <!-- Search Container -->
+          <div class="searchContainer">
+            <input
+              type="text"
+              id="input"
+              placeholder="Enter a Github username..."
+              required
+              autofocus
+            />
+            
+            <div class="error">
+              <p id="noResults">no search results</p>
+            </div>
+
+            <button id="btn">Search</button>
+          </div>
+
+          <!-- Compare Section -->
+          <div class="compareSection">
+            <div class="compareInputs">
+              <input
+                type="text"
+                id="compareInput"
+                placeholder="Compare with another user..."
+              />
+              <button id="compareBtn">Compare</button>
+              <button id="clearCompare" class="clearBtn" style="display:none;">✕</button>
+            </div>
+            <div id="compareResult" class="compareResult" style="display:none;"></div>
+          </div>
+
+          <!-- Profile Container -->
+          <div class="profileContainer">
+            <div class="profileContent">
+              <!-- Profile Header -->
+              <div class="profileHeader">
+                <img id="userImage" loading="lazy" />
+                <div class="profileInfoWrapper">
+                  <div class="profileName">
+                    <h2 id="name"></h2>
+                    <a
+                      href=""
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      id="username"
+                    ></a>
+                  </div>
+                  <p id="date"></p>
+                </div>
+              </div>
+
+              <!-- Profile Completeness Score -->
+              <div class="completenessScore">
+                <div class="scoreBar">
+                  <div id="scoreProgress" class="scoreProgress"></div>
+                </div>
+                <p id="scoreText">Profile Completeness: 0%</p>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="actionButtons">
+                <button id="copyBtn" class="actionBtn" title="Copy Profile Link">📋 Copy Link</button>
+                <button id="shareBtn" class="actionBtn" title="Share Profile">🔗 Share</button>
+                <button id="favoriteBtn" class="actionBtn" title="Add to Favorites">🌟 Favorite</button>
+              </div>
+
+              <!-- Bio -->
+              <p id="profileBio"></p>
+
+              <!-- Stats Container -->
+              <div class="statsContainer">
+                <div class="profileStats">
+                  <p class="statsTitle">Repos</p>
+                  <a id="repos"></a>
+                </div>
+                <div class="profileStats">
+                  <p class="statsTitle">Followers</p>
+                  <a id="followers"></a>
+                </div>
+                <div class="profileStats">
+                  <p class="statsTitle">Following</p>
+                  <a id="following"></a>
+                </div>
+              </div>
+
+              <!-- Profile Footer -->
+              <div class="profileFooter">
+                <div class="profileInfo">
+                  <div class="bottomIcon">
+                    <img
+                      src="./Images/location-icon.svg"
+                      alt=""
+                      loading="lazy"
+                    />
+                  </div>
+                  <p id="location"></p>
+                </div>
+
+                <div class="profileInfo">
+                  <div class="bottomIcon">
+                    <img
+                      src="./Images/website-icon.svg"
+                      alt=""
+                      loading="lazy"
+                    />
+                  </div>
+                  <a id="website"></a>
+                </div>
+                <div class="profileInfo">
+                  <div class="bottomIcon">
+                    <img
+                      src="./Images/twitter-icon.svg"
+                      alt=""
+                      loading="lazy"
+                    />
+                  </div>
+                  <a id="twitter"></a>
+                </div>
+                <div class="profileInfo">
+                  <div class="bottomIcon">
+                    <img
+                      src="./Images/company-icon.svg"
+                      alt=""
+                      loading="lazy"
+                    />
+                  </div>
+                  <p id="company"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Language Breakdown Section -->
+          <div id="languageSection" class="languageSection" style="display:none;">
+            <h3>Language Breakdown</h3>
+            <div id="languageChartContainer" class="languageChartContainer">
+              <canvas id="languageChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Repositories Section -->
+          <div id="repoSection" class="repositoriesSection" style="display:none;">
+            <div class="repoHeader">
+              <h3>Top Repositories</h3>
+              <div class="repoControls">
+                <select id="sortSelect" class="sortSelect">
+                  <option value="stars">Sort by Stars ⭐</option>
+                  <option value="forks">Sort by Forks 🔀</option>
+                  <option value="updated">Sort by Updated 🕐</option>
+                  <option value="name">Sort by Name 📝</option>
+                </select>
+                <input
+                  type="text"
+                  id="repoSearch"
+                  placeholder="Search repos..."
+                  class="repoSearchInput"
+                />
+              </div>
+            </div>
+            <div id="repoList" class="repositoriesList"></div>
+          </div>
+
+          <!-- Recent Activity Section -->
+          <div id="activitySection" class="activitySection" style="display:none;">
+            <h3>Recent Activity</h3>
+            <div id="activityList" class="activityList"></div>
+          </div>
+
+          <!-- Statistics Dashboard -->
+          <div id="statsSection" class="statsSection" style="display:none;">
+            <h3>Advanced Statistics</h3>
+            <div class="statGrid">
+              <div class="statBox"><span>Total Repos:</span> <span id="totalRepos">0</span></div>
+              <div class="statBox"><span>Total Gists:</span> <span id="totalGists">0</span></div>
+              <div class="statBox"><span>Avg Stars:</span> <span id="avgStars">0</span></div>
+              <div class="statBox"><span>Most Used:</span> <span id="mostUsedLang">N/A</span></div>
+            </div>
+          </div>
+
+          <!-- Organizations Section -->
+          <div id="orgsSection" class="orgsSection" style="display:none;">
+            <h3>Organizations</h3>
+            <div id="orgsList" class="orgsList"></div>
+          </div>
+
+          <!-- Gists Section -->
+          <div id="gistsSection" class="gistsSection" style="display:none;">
+            <h3>Recent Gists</h3>
+            <div id="gistsList" class="gistsList"></div>
+          </div>
+
+          <!-- Followers/Following Section -->
+          <div id="socialSection" class="socialSection" style="display:none;">
+            <div class="socialTabs">
+              <button id="followersTab" class="tabBtn active">Followers</button>
+              <button id="followingTab" class="tabBtn">Following</button>
+            </div>
+            <div id="socialList" class="socialList"></div>
+          </div>
+
+          <!-- Developer Insights -->
+          <div id="insightsSection" class="insightsSection" style="display:none;">
+            <h3>Developer Insights</h3>
+            <div class="insightsTags" id="insightsTags"></div>
+          </div>
+
+          <!-- Contribution Graph -->
+          <div id="contributionSection" class="contributionSection" style="display:none;">
+            <h3>Contribution Activity</h3>
+            <p id="contributionText">Load user profile to see contribution stats</p>
+          </div>
+
+          <!-- Advanced Filters -->
+          <div id="filterSection" class="filterSection" style="display:none;">
+            <h3>Filter Repositories</h3>
+            <div class="filterOptions">
+              <input type="number" id="minStars" placeholder="Min Stars" class="filterInput">
+              <input type="number" id="minForks" placeholder="Min Forks" class="filterInput">
+              <select id="langFilter" class="filterInput">
+                <option value="">All Languages</option>
+              </select>
+              <select id="dateFilter" class="filterInput">
+                <option value="">All Time</option>
+                <option value="week">Updated in Week</option>
+                <option value="month">Updated in Month</option>
+                <option value="year">Updated in Year</option>
+              </select>
+              <button id="applyFilters" class="applyBtn">Apply Filters</button>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- Settings Modal (Themes, Languages, etc) -->
+    <div id="settingsModal" class="modal" style="display:none;">
+      <div class="modalContent">
+        <div class="modalHeader">
+          <h2>Settings</h2>
+          <button id="closeSettings" class="closeBtn">✕</button>
+        </div>
+        <div class="settingsContent">
+          <div class="settingGroup">
+            <label>🎨 Theme:</label>
+            <div class="themeSelector">
+              <button class="themeBtn" data-theme="light">Light</button>
+              <button class="themeBtn" data-theme="dark">Dark</button>
+              <button class="themeBtn" data-theme="purple">Purple</button>
+              <button class="themeBtn" data-theme="green">Green</button>
+              <button class="themeBtn" data-theme="blue">Blue</button>
+            </div>
+          </div>
+
+          <div class="settingGroup">
+            <label>🌍 Language:</label>
+            <select id="langSelect" class="settingSelect">
+              <option value="en">English</option>
+              <option value="es">Español</option>
+              <option value="hi">हिन्दी</option>
+              <option value="fr">Français</option>
+              <option value="de">Deutsch</option>
+              <option value="zh">中文</option>
+            </select>
+          </div>
+
+          <div class="settingGroup">
+            <label>📥 Export Profile:</label>
+            <button id="exportJSON" class="exportBtn">Export as JSON</button>
+            <button id="exportPDF" class="exportBtn">Export as PDF</button>
+          </div>
+
+          <div class="settingGroup">
+            <label>⌨️ Keyboard Shortcuts:</label>
+            <button id="shortcutsBtn" class="settingBtn">Show Shortcuts (Press ?)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Shortcuts Help Modal -->
+    <div id="shortcutsModal" class="modal" style="display:none;">
+      <div class="modalContent">
+        <div class="modalHeader">
+          <h2>Keyboard Shortcuts</h2>
+          <button id="closeShortcuts" class="closeBtn">✕</button>
+        </div>
+        <div class="shortcutsList">
+          <div class="shortcutItem"><kbd>?</kbd> - Show this help</div>
+          <div class="shortcutItem"><kbd>F</kbd> - Toggle Favorites</div>
+          <div class="shortcutItem"><kbd>T</kbd> - Toggle Theme</div>
+          <div class="shortcutItem"><kbd>S</kbd> - Focus Search</div>
+          <div class="shortcutItem"><kbd>C</kbd> - Open Compare</div>
+          <div class="shortcutItem"><kbd>E</kbd> - Export Profile</div>
+          <div class="shortcutItem"><kbd>H</kbd> - Show History</div>
+          <div class="shortcutItem"><kbd>Esc</kbd> - Close Modal</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Search History Modal -->
+    <div id="historyModal" class="modal" style="display:none;">
+      <div class="modalContent">
+        <div class="modalHeader">
+          <h2>Search History</h2>
+          <button id="closeHistory" class="closeBtn">✕</button>
+        </div>
+        <div class="historyList" id="historyList"></div>
+      </div>
+    </div>
+
+    <!-- Collections Modal -->
+    <div id="collectionsModal" class="modal" style="display:none;">
+      <div class="modalContent">
+        <div class="modalHeader">
+          <h2>My Collections</h2>
+          <button id="closeCollections" class="closeBtn">✕</button>
+        </div>
+        <div class="collectionsContent">
+          <input type="text" id="collectionName" placeholder="Create new collection...">
+          <button id="createCollection" class="createBtn">Create</button>
+          <div id="collectionsList" class="collectionsList"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trending Section Modal -->
+    <div id="trendingModal" class="modal" style="display:none;">
+      <div class="modalContent">
+        <div class="modalHeader">
+          <h2>Trending Developers & Repos</h2>
+          <button id="closeTrending" class="closeBtn">✕</button>
+        </div>
+        <div class="trendingContent">
+          <h3>📈 Trending Developers</h3>
+          <div id="trendingDevs" class="trendingList"></div>
+          <h3>⭐ Trending Repositories</h3>
+          <div id="trendingRepos" class="trendingList"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- API Rate Limit Display -->
+    <div id="rateLimitDisplay" class="rateLimitDisplay" style="display:none;">
+      <span id="rateInfo">API: 60/60</span>
+    </div>
+
+    <!-- Notifications Center -->
+    <div id="notificationsPanel" class="notificationsPanel" style="display:none;">
+      <div class="notificationsHeader">
+        <h3>Notifications</h3>
+        <button id="closeNotifications" class="closeBtn">✕</button>
+      </div>
+      <div id="notificationsList" class="notificationsList"></div>
+    </div>
+
+    <!-- Favorites Modal -->
+    <div id="favoritesModal" class="modal" style="display:none;">
+      <div class="modalContent">
+        <div class="modalHeader">
+          <h2>Favorites</h2>
+          <button id="closeModal" class="closeBtn">✕</button>
+        </div>
+        <div id="favoritesList" class="favoritesList"></div>
+      </div>
+    </div>
+
+    <!-- Top Bar with Additional Controls -->
+    <div id="topBar" class="topBar">
+      <div class="topBarControls">
+        <button id="historyBtn" title="Search History">⏱️</button>
+        <button id="collectionsBtn" title="Collections">📁</button>
+        <button id="trendingBtn" title="Trending">🔥</button>
+        <button id="settingsBtn" title="Settings">⚙️</button>
+        <button id="notificationsBtn" title="Notifications">🔔</button>
+      </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast"></div>

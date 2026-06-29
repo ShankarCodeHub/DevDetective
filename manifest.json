@@ -1,0 +1,36 @@
+{
+  "name": "DevDetective - GitHub Profile Analyzer",
+  "short_name": "DevDetective",
+  "description": "Advanced GitHub user profile analyzer with 25+ features including trending repos, language breakdown, comparisons, and more!",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f6f8ff",
+  "theme_color": "#0079ff",
+  "scope": "./",
+  "icons": [
+    {
+      "src": "./Images/favicon-32x32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "./Images/favicon-16x16.png",
+      "sizes": "16x16",
+      "type": "image/png"
+    },
+    {
+      "src": "./Images/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "./Images/screenshot.png",
+      "sizes": "1280x720",
+      "type": "image/png"
+    }
+  ],
+  "categories": ["productivity", "utilities"],
+  "orientation": "portrait-primary"
+}
